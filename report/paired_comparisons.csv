@@ -1,0 +1,7 @@
+comparison,this,reference,n,acc_diff,acc_diff_ci,auc_diff,auc_diff_ci,only_this_right,only_ref_right,p,p_holm
+"Architecture alone: ConvNeXt-T vs ResNet-18, no augmentation, upright inference",convnext_gray_none (plain),v1_baseline (plain),1500,-0.015028000000000008,-0.035 to +0.004,-0.006278168248763526,-0.015 to +0.003,99,121,0.15667091222817417,0.4700127366845225
+"D4 augmentation + symmetrised inference vs none (ConvNeXt, gray channels)",convnext_gray_d4 (sym),convnext_gray_none (plain),1500,0.015596000000000011,-0.005 to +0.035,0.012707144946563704,+0.004 to +0.022,126,104,0.16600415196555246,0.4700127366845225
+"Physics channels vs gray channels (ConvNeXt, D4 aug, symmetrised)",convnext_phys_d4 (sym),convnext_gray_d4 (sym),1500,0.02490466666666666,+0.009 to +0.041,0.0117663767695849,+0.006 to +0.017,96,58,0.0027485762232244988,0.016491457339346993
+"Physics channels vs gray channels (ResNet-18, D4 aug, symmetrised)",resnet18_phys_d4 (sym),resnet18_d4 (sym),1500,0.005839999999999996,-0.009 to +0.020,-0.0042162488810066475,-0.009 to +0.001,73,64,0.4944424524331339,0.4944424524331339
+Symmetrised vs plain inference (same trained models),convnext_phys_d4 (sym),convnext_phys_d4 (plain),1500,0.019392666666666655,+0.007 to +0.033,0.009493051953310313,+0.006 to +0.013,69,40,0.007040750835507649,0.035203754177538245
+Best configuration vs baseline,convnext_phys_d4 (sym),v1_baseline (plain),1500,0.02547266666666666,+0.006 to +0.046,0.018195353467385076,+0.010 to +0.027,138,100,0.01628891977394721,0.06515567909578884

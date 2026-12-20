@@ -1,0 +1,37 @@
+{
+ "baseline": "v1_baseline",
+ "best": {
+  "config": "convnext_phys_d4",
+  "mode": "sym",
+  "n": 1500,
+  "acc": 0.8686666666666667,
+  "acc_ci": "0.853-0.884",
+  "macro_auc": 0.9654906666666666,
+  "auc_ci": "0.959-0.972",
+  "auc_cdm": 0.940742,
+  "cdm_ci": "0.930-0.952",
+  "baseline_only_right": 100.0,
+  "this_only_right": 138.0,
+  "mcnemar_p": 0.01628891977394721
+ },
+ "statements": [
+  "Baseline (v1_baseline, plain): out-of-fold macro AUC 0.948 (95% CI 0.939-0.956), accuracy 0.843 on 1500 images.",
+  "Best configuration by out-of-fold macro AUC: convnext_phys_d4 (sym): 0.965 (95% CI 0.959-0.972), accuracy 0.869. Uncorrected paired McNemar p = 0.0163 vs the baseline (138 images only the best gets right, 100 only the baseline). This p-value is NOT adjusted for picking the best of 18 configuration/mode variants, so do not call the difference statistically significant; see the Holm-adjusted comparison table for the corrected value.",
+  "convnext_gray_d4: rotation-consistency (D4) 0.760 plain -> 1.000 symmetrised; orientation-sensitivity index 0.128 -> 0.079; accuracy 0.827 -> 0.843.",
+  "convnext_gray_none: rotation-consistency (D4) 0.321 plain -> 1.000 symmetrised; orientation-sensitivity index 0.296 -> 0.105; accuracy 0.829 -> 0.783.",
+  "convnext_phys_d4: rotation-consistency (D4) 0.757 plain -> 1.000 symmetrised; orientation-sensitivity index 0.120 -> 0.062; accuracy 0.849 -> 0.869.",
+  "convnext_phys_full: rotation-consistency (D4) 0.805 plain -> 1.000 symmetrised; orientation-sensitivity index 0.088 -> 0.036; accuracy 0.815 -> 0.823.",
+  "resnet18_d4: rotation-consistency (D4) 0.736 plain -> 1.000 symmetrised; orientation-sensitivity index 0.144 -> 0.081; accuracy 0.811 -> 0.810.",
+  "resnet18_full: rotation-consistency (D4) 0.759 plain -> 1.000 symmetrised; orientation-sensitivity index 0.111 -> 0.052; accuracy 0.765 -> 0.771.",
+  "resnet18_phys_d4: rotation-consistency (D4) 0.719 plain -> 1.000 symmetrised; orientation-sensitivity index 0.161 -> 0.073; accuracy 0.793 -> 0.816.",
+  "resnet18_phys_full: rotation-consistency (D4) 0.728 plain -> 1.000 symmetrised; orientation-sensitivity index 0.114 -> 0.043; accuracy 0.757 -> 0.771.",
+  "v1_baseline: rotation-consistency (D4) 0.236 plain -> 1.000 symmetrised; orientation-sensitivity index 0.478 -> 0.122; accuracy 0.843 -> 0.464.",
+  "Conformal prediction (alpha = 0.10) for convnext_phys_d4 (sym): coverage 0.908, mean set size 1.09.",
+  "Architecture alone: ConvNeXt-T vs ResNet-18, no augmentation, upright inference: accuracy diff -0.015 (95% CI -0.035 to +0.004), macro-AUC diff -0.006 (95% CI -0.015 to +0.003); 99 vs 121 images only one gets right; accuracy difference not established (Holm p = 0.470); AUC-difference CI includes 0.",
+  "D4 augmentation + symmetrised inference vs none (ConvNeXt, gray channels): accuracy diff +0.016 (95% CI -0.005 to +0.035), macro-AUC diff +0.013 (95% CI +0.004 to +0.022); 126 vs 104 images only one gets right; accuracy difference not established (Holm p = 0.470); AUC-difference CI excludes 0 (not multiplicity-adjusted).",
+  "Physics channels vs gray channels (ConvNeXt, D4 aug, symmetrised): accuracy diff +0.025 (95% CI +0.009 to +0.041), macro-AUC diff +0.012 (95% CI +0.006 to +0.017); 96 vs 58 images only one gets right; accuracy difference supported (Holm p = 0.016); AUC-difference CI excludes 0 (not multiplicity-adjusted).",
+  "Physics channels vs gray channels (ResNet-18, D4 aug, symmetrised): accuracy diff +0.006 (95% CI -0.009 to +0.020), macro-AUC diff -0.004 (95% CI -0.009 to +0.001); 73 vs 64 images only one gets right; accuracy difference not established (Holm p = 0.494); AUC-difference CI includes 0.",
+  "Symmetrised vs plain inference (same trained models): accuracy diff +0.019 (95% CI +0.007 to +0.033), macro-AUC diff +0.009 (95% CI +0.006 to +0.013); 69 vs 40 images only one gets right; accuracy difference supported (Holm p = 0.035); AUC-difference CI excludes 0 (not multiplicity-adjusted).",
+  "Best configuration vs baseline: accuracy diff +0.025 (95% CI +0.006 to +0.046), macro-AUC diff +0.018 (95% CI +0.010 to +0.027); 138 vs 100 images only one gets right; accuracy difference not established (Holm p = 0.065); AUC-difference CI excludes 0 (not multiplicity-adjusted)."
+ ]
+}
