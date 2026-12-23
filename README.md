@@ -1,6 +1,6 @@
 # SymLens
 
-**[Try the live app](https://symlens.streamlit.app/)**: choose a lens image, classify it, see where the model looked and rotate it.
+**[Try the live app](https://symlens.streamlit.app/)**: https://symlens.streamlit.app/ choose a lens image, classify it, see where the model looked and rotate it.
 
 ![Classify tab](docs/screenshots/classify.png)
 
