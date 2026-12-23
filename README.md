@@ -1,5 +1,9 @@
 # SymLens
 
+**[Try the live app](https://symlens.streamlit.app/)**: choose a lens image, classify it, see where the model looked and rotate it.
+
+![Classify tab](docs/screenshots/classify.png)
+
 Symmetry-aware classification of dark-matter substructure (no_sub / cdm / vortex) in **simulated**
 strong-lensing images, with a cross-validated benchmark and an orientation-robustness suite.
 
@@ -10,6 +14,23 @@ input channels.
 
 All numbers below come from `report/RESULTS.md` (5-fold cross-validation, 1,500 simulated 64x64 images,
 **single seed**).
+
+## The live app
+
+| Tab | What you can do |
+|---|---|
+| Classify | Pick one of three models and a held-out sample (or upload an image); see class scores, a 90% conformal set and a Grad-CAM heatmap |
+| The science | Learn what lensing is and what the three classes mean |
+| Rotation test | Rotate the image and compare the baseline with the symmetry-aware model |
+| Results | Browse the cross-validation figures and tables |
+
+![Grad-CAM view](docs/screenshots/heatmap.png)
+
+![Class explanations](docs/screenshots/science.png)
+
+The illustrations in the app exaggerate each effect. The app runs models from a single fold, so individual
+answers can differ from the cross-validated averages below. Grad-CAM is a coarse guide to where the model looked,
+not proof of its reasoning.
 
 ## Headline result
 
@@ -79,7 +100,7 @@ alone predicts the class at 0.451; I cannot tell whether that reflects real subs
 | Correct Grad-CAM and attention rollout (checked against PyTorch attention) | `explain.py` |
 | Orientation audit (angle vs elongation, Rayleigh test) | `audit.py` |
 | Resumable runner, report with bootstrap CIs, McNemar tests and Holm correction | `experiment.py`, `report.py` |
-| Gradio demo | `serve.py`, `app/` |
+| Streamlit web app (with a scheduled GitHub Actions keep-awake job) | `streamlit_app.py`, `serve.py` |
 
 ## Reproduce
 
@@ -93,4 +114,12 @@ python scripts/make_report.py --data data --runs runs --out report
 pytest -q
 ```
 The dataset is not included. It expects `dataset.zip` (class folders `no_sub/`, `cdm/`, `vortex/`) and `metadata.csv`
-with columns `class` and `filename`. Model weights are not committed.
+with columns `class` and `filename`. The training weights are not committed; `demo/` holds the
+half-precision copies and sample images that the app needs.
+
+To run the app locally:
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
