@@ -1,0 +1,1 @@
+{"config": {"name": "resnet18_d4", "backbone": "resnet18", "pretrained": true, "channels": "gray3", "size": 224, "aug": "d4", "epochs": 15, "lr": 0.0005, "wd": 0.05, "bs": 32, "smoothing": 0.05, "drop": 0.1, "train_sym": false, "amp": true, "widths": [8, 16, 16]}, "qhat": {"plain": 0.6677254438400269, "sym": 0.6710792183876038}}

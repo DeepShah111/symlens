@@ -1,0 +1,1 @@
+{"config": {"name": "v1_baseline", "backbone": "resnet18", "pretrained": true, "channels": "gray3", "size": 224, "aug": "none", "epochs": 15, "lr": 0.0005, "wd": 0.05, "bs": 32, "smoothing": 0.05, "drop": 0.1, "train_sym": false, "amp": true, "widths": [8, 16, 16]}, "qhat": {"plain": 0.7249760627746582, "sym": 0.8683388829231262}}
